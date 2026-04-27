@@ -1,8 +1,9 @@
 spring:
+  application:
+    name: quickstart
   h2:
     console:
       enabled: true
-
   datasource:
     hikari:
       driver-class-name: org.h2.Driver

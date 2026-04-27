@@ -40,6 +40,12 @@ public class QuickController {
         return "ok";
     }
 
+    @GetMapping("/item")
+    public ItemDto getItem(@RequestParam("id") String id) {
+        ItemDto res = quickService.getItemByID(id);
+        return res;
+    }
+
     @PostMapping("/item")
     public ResponseDto registerItem(@RequestBody ItemDto item) {
         log.info("item: {}", item);
@@ -54,7 +60,6 @@ public class QuickController {
         ResponseDto responseDto = new ResponseDto();
         responseDto.setMessage("fail");
         return responseDto;
-
     }
 
 }
